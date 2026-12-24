@@ -1,0 +1,6 @@
+{
+  "name": "shh-were-moving",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

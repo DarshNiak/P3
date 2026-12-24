@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shh… We're Moving!</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #27335C; color: #fff; font-family: ui-rounded, system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100dvh; }
+  #build { position: fixed; left: 12px; bottom: 12px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="build"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
