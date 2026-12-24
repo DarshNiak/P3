@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#27335C">
+<title>Shh… We're Moving!</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div id="hud" hidden>
+  <div id="progress"><i></i></div>
+  <div id="notice" role="img" aria-label="How much the family has noticed"><b></b><span></span><span></span></div>
+  <div id="level"><i></i></div>
+  <div class="hand" id="handL"><i></i></div>
+  <div class="hand" id="handR"><i></i></div>
+  <div id="banner" role="status"></div>
+  <div id="hint"></div>
+</div>
+
+<div id="title" class="panel">
+  <h1>Shh… We're Moving!</h1>
+  <p>Two trolls. One house. Don't wake the family.</p>
+  <button id="together" disabled>Loading…</button>
+  <p class="how touch">One thumb each. Hold to walk, slide to lift your side, let go to stop.</p>
+  <p class="how keys">Left side <kbd>W</kbd> <kbd>S</kbd> · Right side <kbd>↑</kbd> <kbd>↓</kbd> · Hold <kbd>Space</kbd> to stop</p>
+  <small id="build"></small>
+</div>
+
+<div id="result" class="panel" hidden>
+  <h2></h2>
+  <p></p>
+  <button id="again">Again</button>
+</div>
+
+<pre id="debug" hidden></pre>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
