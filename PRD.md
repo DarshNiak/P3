@@ -323,6 +323,9 @@ src/
   build.js                export const BUILD = '1'  (raise it on every deploy)
   sim/walk.js             Appendix A. No three.js, no DOM.
   sim/furniture.js        Rapier rooms and objects
+  sim/round.js            one round: rules, furniture and the crash together. No three.js, no DOM.
+  style.css               screens and on-screen elements
+  view/kit.js             small shared drawing helpers
   view/family.js          family camera and rooms
   view/road.js            road camera and scenery
   view/people.js          people, trolls, robot
@@ -332,6 +335,7 @@ src/
   replay.js  audio.js  hud.js
 lib/                      libraries and their licences
 test/                     Node tests
+tools/play.js             plays whole rounds with bots, for the tests
 ```
 
 ### Main loop
@@ -357,6 +361,7 @@ Rules that came out of testing:
 - **Call `setCanSleep(false)` on every object.** With sleeping allowed, objects never move when gravity changes. In the test, nothing moved even at 30°.
 - Use `CoefficientCombineRule.Min` for friction on both objects and walls. Give walls a friction of 1.
 - Use one physics world per room, with six fixed walls 0.2 m thick. **Include an invisible wall on the open side** so nothing falls out.
+- Set `world.numInternalPgsIterations = 4`. With the default of 1, the 60 kg tub squashed the 0.3 kg duck through the wall in M3 testing.
 - Set linear damping to 0.05, angular damping to 0.6 and restitution to 0.1. Turn on CCD for objects with a half-width under 0.15.
 - A **knock** is a change in an object's velocity of more than 0.5 m/s in one step (x and y only), at most once per object every 0.5 seconds.
 - Let the objects settle for 60 steps before the round starts. Run those steps at once, not in real time, so restarts stay instant.
